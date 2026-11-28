@@ -197,6 +197,26 @@ aside.ocact ul.ocstep{background:#fff5f5;border-left:5px solid #f87171;border-ra
 .ticker b{color:#ffe08a}
 .ticker .tk-dot{color:#d8a600;font-size:10px;padding:0 22px}
 @keyframes tkScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ock{border:1px solid #b8d8d1;border-radius:12px;padding:14px 16px;margin:0 0 16px;background:#f4faf8}
+.ockhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.ocktitle{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--acc)}
+.ockhint{margin:0 0 8px;font-size:15px;color:#333}
+.ock textarea{display:block;font:inherit;font-size:14px;width:100%;height:64px;min-height:64px;max-height:170px;padding:8px 10px;border:1px solid #c9d6d2;border-radius:8px;resize:vertical;color:var(--ink);background:#fff}
+.ock textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.ockres:not(:empty){margin-top:10px}
+.ockaddr{font-size:14px;color:#475569;margin:0 0 10px}
+.ockbig{margin:0 0 2px}
+.ockbig b{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.ockbig span{display:block;font-size:38px;font-weight:800;color:#0f5f57;line-height:1.1}
+.ockmath{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+.ockpts{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.45;color:#333}
+.ockpts li{margin:0 0 4px}
+.ockwarn{background:#fff5f5;border-left:5px solid #dc2626;border-radius:8px;padding:9px 12px;font-size:14px;line-height:1.4;color:#7f1d1d;margin:0 0 10px}
+.ticker.tkstatic .tkline{flex:1;min-width:0;color:#fff;font-size:15px;font-weight:700;padding:8px 12px;line-height:1.35}
+.ocknums{display:flex;flex-wrap:wrap;gap:6px 36px;margin:0 0 8px}
+.ockbig.ockmax span{color:#7a1f1f}
+.ockdo{font-size:16px;font-weight:600;line-height:1.4;color:var(--ink);margin:0 0 8px;padding:0 0 10px;border-bottom:1px solid #d5e6e1}
+.ockpts:empty{display:none}
 </style>
 </head>
 <body>
@@ -307,7 +327,7 @@ s_time:{t:`Timeline`,c:`time`,l:[['s',`If we came to an agreement today, when wo
 s_price:{t:`Price`,c:`price`,l:[['s',`In a perfect world, what were you hoping to walk away with?`],['c',`Wait — write it down`],['s',`And is that the best you can do, or is there some flexibility there?`]],b:[['Next →','s_end1']]},
 s_end1:{t:`Set the callback`,c:`end1`,l:[['s',`Alright [Name], I've got everything I need. Let me take this back to my team and run the numbers. I'll give you a call back — what's the best time to reach you?`],['c',`Set the exact day and time for the next call.`],['s',`Perfect. I'll call you [time]. Talk soon.`],['o',`If they can`,`Can you text me a few pictures of the inside? It helps me get you the most accurate number.`],['n',`If you already have an approved number, go to the Offer Call. Save the call notes in Podio.`]],b:[['Go to Offer Call →','@offer'],['End call','_end']]},
 // DIRECT SELLER · OFFER CALL
-s_g1:{t:`Gate 1: Should we offer?`,c:`g1`,l:[['n',`Pull ARV and repairs from Podio. Offer = 70% of ARV minus repairs.`],['n',`Check their payoff. If they owe more than the offer can cover, cash won't work.`],['n',`Is there a real reason this property could work for CHO?`]],b:[['Possible deal →','s_op'],['No deal','s_nodeal']]},
+s_g1:{t:`Gate 1: Should we offer?`,c:`g1`,l:[['n',`Check their payoff. If they owe more than the offer can cover, cash won't work.`],['n',`Is there a real reason this property could work for CHO?`]],b:[['Possible deal →','s_op'],['No deal','s_nodeal']]},
 s_nodeal:{t:`No deal today`,c:`g1`,a:'s_g1',l:[['n',`Record why in Podio.`],['n',`If they still want to sell, offer the realtor partner so they leave with help.`]],b:[['Offer realtor partner','s_ref'],['End','_end']]},
 s_op:{t:`Gate 2: Open the callback`,c:`frame`,l:[['s',`Hey [Name], this is [Your Name]. Good news — your property qualifies for what we're looking for.`],['c',`Pause`],['s',`I just spoke with our underwriter. Before I share what the property qualifies for, they asked me to walk you through what working with us looks like. That okay?`],['c',`Wait for yes`]],b:[['Next →','s_proc']]},
 s_proc:{t:`Gate 2: Process + value`,c:`frame`,l:[['s',`It's really straightforward. Once we agree on a number, we sign an agreement to get started. We get photos of the property, do a quick walkthrough to confirm condition, and title clears in the background. Once everything checks out, we close and you get paid. Usually 21–30 days, but we work with your timeline.`],['c',`Pause`],['s',`We buy it as-is. No repairs, no cleaning. We cover closing costs. No commission. You walk away clean.`],['s',`If something comes up at the walkthrough that wasn't mentioned or we couldn't see from photos, we work through it together. No ghosting, no games.`],['c',`Pause`],['s',`Any questions before we talk numbers?`],['n',`Common questions here (fees, closing date, staying after, moving money) are under Closing & move-out in the panel.`]],b:[['Next →','s_anc']]},
@@ -662,7 +682,7 @@ start:{g:0,t:'Which call is this?',list:['Pick the call you\'re making.',[]],
  act:['First offer call: start at Gate 1.','Calling back on the day and time you set: start at Gate 3 and get the seller\'s actual answer.','Following up on the other buyer\'s due diligence date: use the follow-up call.'],
  b:[['First offer call','check'],['Calling back for the seller\'s answer','answer'],['Following up on their due diligence date','followup']]},
 check:{g:1,t:'Before you dial',list:['Should we make this offer? Don\'t make it if all four are true:',['Asking close to the fixed-up value','Firm on that price','No meaningful work needed','No reason or urgency to sell at a discount']],
- act:['Discovery and underwriting should already be done. Confirm the approved offer and range.','A big price gap alone doesn\'t fail this check.','Expect "we have higher offers" on every offer call.'],
+ act:['Run the offer check first. Your number comes from it.','Discovery and underwriting should already be done.','A big price gap alone doesn\'t fail this check.','Expect "we have higher offers" on every offer call.'],
  b:[['Possible deal — call the agent','reconnect'],['All four are true','nofit']]},
 nofit:{g:1,t:'Not our criteria',say:[['s','I spoke to the underwriting team. This one isn’t really our criteria. We normally buy properties that need some work or where the seller needs a faster solution.'],['s','Since you’re an agent in the area, do you have anything else that needs some work?']],
  act:['Keep the relationship.','In Podio, record exactly why it doesn\'t work. Lead Stage: Unqualified. Motivation: Cold. Next Action: Future Follow Up.'],
@@ -831,7 +851,7 @@ function setLead(l){lead=l;ci=0;startCall();deck=null;si=0;sok=0;sat=0;sans=-1;r
 function setCall(i){ci=i;startCall();render()}
 function startCall(){cur=C().s;hist=[];ao=-1;ocCur='start';ocHist=[]}
 function go(to){
-  if(to==='_end'){startCall();return render()}
+  if(to==='_end'){OCK.txt='';startCall();return render()}
   if(to==='@offer'){ci=calls().findIndex(c=>c.k==='offer');startCall();return render()}
   hist.push(cur);cur=to;render();window.scrollTo({top:0,behavior:'smooth'})
 }
@@ -1066,20 +1086,129 @@ function ocSay(L,ob){
   if(k==='o')return '<p class="say opt"><span class="type type-opt">Optional</span>'+tag+fill(x)+'</p>';
   return '<p class="say"><span class="type type-say">Say</span>'+fill(x)+'</p>';
 }
-function ocGo(to){if(to==='_r')return ocRestart();ocHist.push(ocCur);ocCur=to;render();window.scrollTo({top:0,behavior:'smooth'})}
+function ocGo(to){if(to==='_r'){OCK.txt='';return ocRestart()}ocHist.push(ocCur);ocCur=to;render();window.scrollTo({top:0,behavior:'smooth'})}
 function ocJump(id){if(id!==ocCur){ocHist.push(ocCur);ocCur=id;render()}}
 function ocBack(){if(ocHist.length){ocCur=ocHist.pop();render()}}
 function ocRestart(){ocCur='start';ocHist=[];render()}
+// ---------- OFFER CHECK (paste from the CRM) ----------
+// The offer rules live here and nowhere else. pct = where the rep starts. push = the rep's max without approval.
+const OCK={txt:'',typing:false};
+const OCK_AZ={
+  maricopa:['phoenix','mesa','scottsdale','chandler','gilbert','tempe','glendale','peoria','paradise valley','surprise','goodyear','avondale','litchfield park','tolleson','el mirage','youngtown','sun city','sun city west','fountain hills','cave creek','carefree','laveen','anthem','new river','waddell','queen creek','sun lakes','guadalupe'],
+  pima:['tucson','south tucson','oro valley','marana','sahuarita','green valley','vail','catalina'],
+  pinal:['casa grande','maricopa','florence','coolidge','eloy','apache junction','san tan valley','oracle','arizona city','gold canyon','saddlebrooke','superior']
+};
+const OCK_ST={AZ:'Arizona',GA:'Georgia',TX:'Texas',NC:'North Carolina',CO:'Colorado',FL:'Florida'};
+function ockRule(st,city,year){
+  const is=c=>city===c||city.endsWith(' '+c),old=year!=null&&year<=1980;
+  if(st==='SC')return {stop:'We are not working South Carolina right now. Check with management before you make an offer.'};
+  if(st==='AZ'){
+    if(is('buckeye'))return {name:'Buckeye',pct:70};
+    if(OCK_AZ.pinal.some(is))return {name:'Pinal County',pct:70};
+    if(OCK_AZ.pima.some(is))return {name:'Pima County',pct:70};
+    if(OCK_AZ.maricopa.some(is))return {name:'Maricopa County',pct:75,push:year!=null&&year>1980?80:78};
+    return {name:'Arizona, county not recognized',pct:70,flag:'I don\'t recognize this Arizona city. In Maricopa County the offer is 75% of ARV minus repairs. Outside Maricopa, Pima and Pinal, check with management before you offer.'};
+  }
+  if(st==='GA'||st==='TX'){
+    if(year==null)return {need:1};
+    return old?{name:OCK_ST[st]+', built 1980 or older',pct:st==='GA'?65:60}:{name:OCK_ST[st]+', built after 1980',pct:70,push:80};
+  }
+  if(st==='NC')return {name:'North Carolina',pct:70,push:73};
+  if(st==='CO'){
+    if(!is('denver'))return {name:'Colorado, outside Denver',pct:70};
+    if(year==null)return {need:1};
+    return old?{name:'Denver, built 1980 or older',pct:60}:{name:'Denver, built after 1980',pct:70};
+  }
+  if(st==='FL')return {name:'Florida',pct:70};
+  return {name:'Market not in the offer table',pct:70,flag:'This market is not in the offer table. Use 70% and check with management before you offer.'};
+}
+function ockMoney(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function ockNum(s){if(s==null)return null;const t=String(s).replace(/[$,\s]/g,'');return /^\d+(\.\d+)?$/.test(t)?parseFloat(t):null}
+function ockParse(txt){
+  const L=String(txt||'').replace(/ /g,' ').split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&x!=='$');
+  const num=re=>{for(let i=0;i<L.length;i++){const m=L[i].match(re);if(!m)continue;let v=ockNum(m[1]);if(v==null&&i+1<L.length)v=ockNum(L[i+1]);if(v!=null)return v}return null};
+  const zip=/,\s*[A-Za-z]{2}\b[\s,]*\d{5}/;
+  let addr=null;
+  for(let i=0;i<L.length&&!addr;i++){const m=L[i].match(/^Property Address\s*:?\s*(.*)$/i);if(m)addr=m[1]?m[1]:(L[i+1]||null)}
+  if(!addr||!zip.test(addr))addr=L.find(x=>zip.test(x))||addr;
+  let year=null;
+  for(let i=0;i<L.length&&year==null;i++){const m=L[i].match(/^Year Built\s*:?\s*(.*)$/i);if(m){const y=(m[1]||L[i+1]||'').match(/\b(1[89]\d\d|20\d\d)\b/);if(y)year=+y[1]}}
+  const m70=String(txt||'').match(/70%\s*ARV\s*:\s*\$?\s*([\d,]+(?:\.\d+)?)/i);
+  return {addr,year,arv:num(/^ARV\s*:?\s*(.*)$/i),rep:num(/^(?:Est\.?|Estimated)\s*Repair(?:s|\s*Costs?)?\s*:?\s*(.*)$/i),ask:num(/^Seller'?s?'?\s*Asking Price\s*:?\s*(.*)$/i),crm70:m70?ockNum(m70[1]):null};
+}
+function ockPlace(addr){
+  const m=addr.match(/,\s*([A-Za-z]{2})\b[\s,]*\d{5}/)||addr.match(/,\s*([A-Za-z]{2})\s*(?:,|$)/);
+  if(!m)return {st:null,city:''};
+  const parts=addr.slice(0,m.index).split(',');
+  return {st:m[1].toUpperCase(),city:parts[parts.length-1].trim().toLowerCase()};
+}
+function ockCalc(){
+  const t=OCK.txt.trim();if(!t)return {empty:1};
+  const d=ockParse(t),miss=[];
+  if(!d.addr)miss.push('the property address');
+  if(d.arv==null)miss.push('ARV');
+  if(d.rep==null)miss.push('Est Repair Costs');
+  if(miss.length)return {d,err:'I couldn\'t find '+(miss.length>1?miss.slice(0,-1).join(', ')+' and '+miss[miss.length-1]:miss[0])+' in what you pasted. Copy the Property Info and Financials sections from the CRM and paste them again, or add a line like “ARV: 385000”.'};
+  const p=ockPlace(d.addr);
+  if(!p.st)return {d,err:'I couldn\'t read the state from the address. Make sure the full address is in the paste.'};
+  const r=ockRule(p.st,p.city,d.year);
+  if(r.stop)return {d,err:r.stop};
+  if(r.need)return {d,err:'Year built is missing, and it changes the offer in this market. Add a line like “Year Built: 1975”.'};
+  if(d.year!=null&&d.year>=2000&&!r.flag&&r.name!=='Buckeye'&&(r.push||0)<75){r.push=75;r.newer=1}
+  const ceil=r.pct/100*d.arv-d.rep;let push=r.push?r.push/100*d.arv-d.rep:null;
+  if(d.year!=null&&d.year>=2000&&(['GA','TX','FL'].includes(p.st)||r.name==='Maricopa County')){const sp=Math.max(.35*d.arv,140000);if(d.arv-sp>(push||0)){push=d.arv-sp;r.spread=sp}}
+  if(ceil<=0)return {d,err:'At '+r.pct+'% of ARV minus repairs there is no offer left on this house. Check the ARV and repairs with underwriting.'};
+  return {ok:1,d,r,ceil,push,short:d.addr.split(',')[0].trim()};
+}
+function ockResult(){
+  const c=ockCalc();if(c.empty)return '';
+  const d=c.d;let h='';
+  if(d.addr)h+='<p class="ockaddr">'+esc(d.addr)+(d.year?' · Built '+d.year:'')+'</p>';
+  if(c.err)return h+'<p class="ockwarn">'+esc(c.err)+'</p>';
+  const r=c.r;
+  if(r.flag)h+='<p class="ockwarn">'+esc(r.flag)+'</p>';
+  if(d.crm70!=null&&Math.abs(.7*d.arv-d.rep-d.crm70)>1)h+='<p class="ockwarn">The ARV and repairs I read don\'t match the CRM\'s own 70% line. Check the paste before you use this number.</p>';
+  const hasMax=c.push!=null,max=hasMax?c.push:c.ceil;
+  h+='<div class="ocknums"><div class="ockbig"><b>'+(hasMax?'Start at':'Your offer')+'</b><span>'+ockMoney(c.ceil)+'</span></div>'+(hasMax?'<div class="ockbig ockmax"><b>Your max</b><span>'+ockMoney(max)+'</span></div>':'')+'</div>';
+  h+='<p class="ockdo">'+(hasMax?'Start at '+ockMoney(c.ceil)+'. If the seller says no, you can go up to '+ockMoney(max)+'. Past that, get approval.':'Offer '+ockMoney(c.ceil)+'. That is also your max. Past that, get approval.')+'</p>';
+  h+='<ul class="ockpts">';
+  if(d.ask!=null){const g=d.ask-max;h+='<li>Seller is asking '+ockMoney(d.ask)+'. '+(g>0?'That is <b>'+ockMoney(g)+' over your max</b>.':d.ask>c.ceil?'That is inside your max.':'That is at or under your start. Don\'t offer more than they\'re asking.')+'</li>'}
+  h+='</ul>';
+  const why=(hasMax?'Start: ':'')+r.pct+'% of '+ockMoney(d.arv)+' ARV minus '+ockMoney(d.rep)+' repairs.'+(hasMax?' Max: '+(r.spread?'ARV minus a '+ockMoney(r.spread)+' spread (built 2000 or later).':r.push+'% of ARV minus repairs.'):'');
+  h+='<p class="ockmath">'+why+' '+esc(r.name)+'.</p>';
+  return h;
+}
+function offerCheckBox(){
+  const done=ockCalc().ok&&!OCK.typing;
+  let h='<div class="ock" id="ock"><div class="ockhead"><span class="ocktitle">Offer check</span>'+(OCK.txt?'<button class="ghost" style="margin:0" onclick="ockClear()">New house</button>':'')+'</div>';
+  if(!done)h+='<p class="ockhint">Copy Property Info and Financials from the CRM and paste them here.</p><textarea id="ockTxt" placeholder="Paste from the CRM…" oninput="ockInput(this.value)" onpaste="setTimeout(ockPasted,0)">'+esc(OCK.txt)+'</textarea>';
+  return h+'<div class="ockres" id="ockRes">'+ockResult()+'</div></div>';
+}
+function ockInput(v){OCK.txt=v;OCK.typing=true;const r=$('ockRes');if(r)r.innerHTML=ockResult()}
+function ockPasted(){OCK.typing=false;if(ockCalc().ok){const b=$('ock');if(b)b.outerHTML=offerCheckBox()}}
+function ockClear(){OCK.txt='';OCK.typing=false;render();const t=$('ockTxt');if(t)t.focus()}
+function goOfferCheck(){
+  OCK.typing=false;
+  if(lead==='realtor'){if(ocCur!=='check'&&ocCur!=='start'){ocHist.push(ocCur);ocCur='check';render()}}
+  else if(cur!=='s_g1'){hist.push(cur);cur='s_g1';render()}
+  const b=$('ock');if(b){b.scrollIntoView({behavior:'smooth',block:'center'});const t=$('ockTxt');if(t)t.focus()}
+}
+function ockOnScreen(){return lead==='realtor'?(C().k==='offer'&&(ocCur==='start'||ocCur==='check')):cur==='s_g1'}
+
 function offerTicker(){
-  const items=['Offer + repairs = <b>70% of ARV</b>','Max <b>73%</b> with approval','Price repairs in <b>before</b> you offer','<b>7-day</b> inspection'];
+  if(ockOnScreen())return '';
+  const c=ockCalc();
+  if(c.ok)return '<div class="ticker tkstatic" id="ockTicker" role="button" tabindex="0" style="cursor:pointer" onclick="goOfferCheck()" aria-label="Open the offer check"><span class="tk-tag">YOUR OFFER</span><span class="tkline">'+(c.push!=null?'Start <b>'+ockMoney(c.ceil)+'</b> · Max <b>'+ockMoney(c.push)+'</b>':'<b>'+ockMoney(c.ceil)+'</b> · This is your max')+' · '+esc(c.short)+'</span></div>';
+  const items=['Before you give a number, <b>run the offer check</b>','<b>Tap here</b> to paste the lead from the CRM'];
   const run='<span class="tk-run">'+items.map(x=>'<span class="tk-item">'+x+'</span><span class="tk-dot">◆</span>').join('')+'</span>';
-  return '<div class="ticker" role="note" aria-label="Offer rule for homes built 1980 or older"><span class="tk-tag">BUILT 1980 OR OLDER</span><div class="tk-track"><div class="tk-move">'+run+run+'</div></div></div>';
+  return '<div class="ticker" id="ockTicker" role="button" tabindex="0" style="cursor:pointer" onclick="goOfferCheck()" aria-label="Run the offer check"><span class="tk-tag">OFFER CHECK</span><div class="tk-track"><div class="tk-move">'+run+run+'</div></div></div>';
 }
 function rOfferTap(){
   const s=OC[ocCur];
   let h='<div class="bar2"><div class="seg">'+calls().map((x,i)=>'<button class="'+(i===ci?'on':'')+'" onclick="setCall('+i+')">'+x.n+'</button>').join('')+'</div></div>';
   h+='<div class="ocgates">'+OC_GATES.map(([n,id,g])=>'<button class="'+(g===s.g?'on':'')+'" onclick="ocJump(\''+id+'\')">'+n+'</button>').join('')+'</div>'+offerTicker();
   h+='<div class="cols"><main class="'+(s.loop?'ocloop':'')+'"><div class="top"><span class="crumb">'+esc(s.t)+'</span><div><button class="ghost" onclick="ocBack()" '+(ocHist.length?'':'disabled')+'>← Back</button><button class="ghost" onclick="ocRestart()">Restart</button></div></div>';
+  if(ocCur==='check'||ocCur==='start')h+=offerCheckBox();
   if(s.list)h+='<div class="ocplain">'+esc(s.list[0])+(s.list[1].length?'<ul>'+s.list[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>';
   if(s.say)h+=s.say.map(L=>ocSay(L,s.ob)).join('');
   if(s.label)h+='<p class="oclabel">'+esc(s.label)+'</p>';
@@ -1205,10 +1334,12 @@ function rLive(){
   let h='<div class="bar2"><div class="seg">'+calls().map((x,i)=>'<button class="'+(i===ci?'on':'')+'" onclick="setCall('+i+')">'+x.n+'</button>').join('')+'</div>';
   h+='<label class="tog"><input type="checkbox" '+(coachOn?'checked':'')+' onchange="coachOn=this.checked;render()"> Show coaching</label></div>';
   h+='<div class="chips">'+c.p.map(([id,n])=>'<button class="chip '+((id===cur||id===s.a)?'on':'')+'" onclick="jump(\''+id+'\')">'+esc(n)+'</button>').join('')+'</div>';
+  if(lead==='seller'&&c.k==='offer')h+=offerTicker();
   h+='<div class="cols"><main>';
   h+='<div class="top"><span class="crumb">'+esc(s.t)+'</span><div><button class="ghost" onclick="back()" '+(hist.length?'':'disabled')+'>← Back</button><button class="ghost" onclick="startCall();render()">Restart</button></div></div>';
   if(rt&&!s.brief)h+=briefSum();
   h+='<div class="goal"><b>Goal</b>'+esc(co.g)+'</div>';
+  if(cur==='s_g1')h+=offerCheckBox();
   h+=cur==='r_agree'?sheetLines(s.l):s.l.map(line).join('');
   if(s.brief)h+=briefForm();
   if(coachOn)h+='<div class="coach"><div><b>Principle</b>'+esc(co.p)+'</div><div><b>Why it works</b>'+esc(co.w)+'</div><div><b>Tone</b>'+esc(co.t)+'</div><div><b>Advance when</b>'+esc(co.a)+'</div><div><b>Common mistake</b>'+esc(co.m)+'</div></div>';
